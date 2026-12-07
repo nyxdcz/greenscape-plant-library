@@ -1304,6 +1304,46 @@
       "height": 132
     },
     {
+      "image": "mitra-20261207-indian-tree.webp",
+      "sourceHash": "0c6ab9a0325e3ae3cf9a589043653a3c5c07d0a68baefe70b6181a38a51706be",
+      "thumbnail": "thumbnails/mitra-20261207-indian-tree-0c6ab9a0325e.webp",
+      "outputHash": "879714981a71fce5cfd982f43a9480697987b79a8234205e46350332979cede3",
+      "width": 160,
+      "height": 124
+    },
+    {
+      "image": "mitra-20261207-korean-boxwood.webp",
+      "sourceHash": "3e961f2164b0d9bfd7b0965b13c9d350a603c1fa05d868e3fc906daf1366ec9d",
+      "thumbnail": "thumbnails/mitra-20261207-korean-boxwood-3e961f2164b0.webp",
+      "outputHash": "c01da255cb46ca29ee8306de22472e31f76f4d4440a2b0e928925b02b256a476",
+      "width": 160,
+      "height": 124
+    },
+    {
+      "image": "mitra-20261207-ruellia.webp",
+      "sourceHash": "8bc34cfd1bb41762d63b295dcb7bfa69ccd2344777f0003de6dcf315b40ae8e9",
+      "thumbnail": "thumbnails/mitra-20261207-ruellia-8bc34cfd1bb4.webp",
+      "outputHash": "f663e7c7f3cc58d1da0d177e031bbd6d1a777f7b4bc5ca1d2df9f6fbe9bac9f0",
+      "width": 160,
+      "height": 125
+    },
+    {
+      "image": "mitra-20261207-sampaguita.webp",
+      "sourceHash": "c0ea8a90589ed02c25d74138fa17e96f74d028a0d91af82dcb637af7b00d6fce",
+      "thumbnail": "thumbnails/mitra-20261207-sampaguita-c0ea8a90589e.webp",
+      "outputHash": "00e145df8fc745325e9c6734c6c6aca33c60bd56ee5ac379171bfe68c74d96c0",
+      "width": 160,
+      "height": 125
+    },
+    {
+      "image": "mitra-20261207-talisay-native.webp",
+      "sourceHash": "95e3f309e029eab59c7999b0d937be3c66743df66ecc47a66d70cfdcd39508d2",
+      "thumbnail": "thumbnails/mitra-20261207-talisay-native-95e3f309e029.webp",
+      "outputHash": "75c3aeb49998b5b5c802252e097be754f2587deadabacf709a76e95105d7a28b",
+      "width": 160,
+      "height": 124
+    },
+    {
       "image": "pal-001.webp",
       "sourceHash": "168417018e9bb10bb04836818e7e80a18066ecef6fc02fb80252b803c18da6cd",
       "thumbnail": "thumbnails/pal-001-168417018e9b.webp",
