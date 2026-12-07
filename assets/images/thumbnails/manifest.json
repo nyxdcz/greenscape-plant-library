@@ -1304,6 +1304,46 @@
       "height": 132
     },
     {
+      "image": "mitra-20261207-indian-tree.webp",
+      "sourceHash": "0c6ab9a0325e3ae3cf9a589043653a3c5c07d0a68baefe70b6181a38a51706be",
+      "thumbnail": "thumbnails/mitra-20261207-indian-tree-0c6ab9a0325e.webp",
+      "outputHash": "879714981a71fce5cfd982f43a9480697987b79a8234205e46350332979cede3",
+      "width": 160,
+      "height": 124
+    },
+    {
+      "image": "mitra-20261207-korean-boxwood.webp",
+      "sourceHash": "3e961f2164b0d9bfd7b0965b13c9d350a603c1fa05d868e3fc906daf1366ec9d",
+      "thumbnail": "thumbnails/mitra-20261207-korean-boxwood-3e961f2164b0.webp",
+      "outputHash": "c01da255cb46ca29ee8306de22472e31f76f4d4440a2b0e928925b02b256a476",
+      "width": 160,
+      "height": 124
+    },
+    {
+      "image": "mitra-20261207-ruellia.webp",
+      "sourceHash": "8bc34cfd1bb41762d63b295dcb7bfa69ccd2344777f0003de6dcf315b40ae8e9",
+      "thumbnail": "thumbnails/mitra-20261207-ruellia-8bc34cfd1bb4.webp",
+      "outputHash": "f663e7c7f3cc58d1da0d177e031bbd6d1a777f7b4bc5ca1d2df9f6fbe9bac9f0",
+      "width": 160,
+      "height": 125
+    },
+    {
+      "image": "mitra-20261207-sampaguita.webp",
+      "sourceHash": "c0ea8a90589ed02c25d74138fa17e96f74d028a0d91af82dcb637af7b00d6fce",
+      "thumbnail": "thumbnails/mitra-20261207-sampaguita-c0ea8a90589e.webp",
+      "outputHash": "00e145df8fc745325e9c6734c6c6aca33c60bd56ee5ac379171bfe68c74d96c0",
+      "width": 160,
+      "height": 125
+    },
+    {
+      "image": "mitra-20261207-talisay-native.webp",
+      "sourceHash": "95e3f309e029eab59c7999b0d937be3c66743df66ecc47a66d70cfdcd39508d2",
+      "thumbnail": "thumbnails/mitra-20261207-talisay-native-95e3f309e029.webp",
+      "outputHash": "75c3aeb49998b5b5c802252e097be754f2587deadabacf709a76e95105d7a28b",
+      "width": 160,
+      "height": 124
+    },
+    {
       "image": "pal-001.webp",
       "sourceHash": "168417018e9bb10bb04836818e7e80a18066ecef6fc02fb80252b803c18da6cd",
       "thumbnail": "thumbnails/pal-001-168417018e9b.webp",
@@ -1483,7 +1523,7 @@
       "image": "pal-023.webp",
       "sourceHash": "0ff5a0f2c09519ace3f4e6f8476d021d169bca1cf4b150354240f8f91d756a84",
       "thumbnail": "thumbnails/pal-023-0ff5a0f2c095.webp",
-      "outputHash": "e61f3e4a8cc937129944b3f8de4d72e0d6f278c5324126f5411a0151e89caf7d",
+      "outputHash": "faa3a55f2b3bb752eefc811bc4ce6e48fe3d4cd368afa2d15eadd3e70632e695",
       "width": 108,
       "height": 160
     },
@@ -1691,7 +1731,7 @@
       "image": "shr-013.webp",
       "sourceHash": "15545ab67ed260b21000f466cb9abd56d48fb041dd0ab6a745e75c4dabcf0f2c",
       "thumbnail": "thumbnails/shr-013-15545ab67ed2.webp",
-      "outputHash": "873496e8cc9353676f3b3375dd65fc21539ecd8df1a3a40cf44fa7e55e855bdd",
+      "outputHash": "cce1e36d11eb86733b4a7b0c7e5d12d335dfa802adc2ea85ec6a4dc392b1fe83",
       "width": 160,
       "height": 133
     },
@@ -1707,7 +1747,7 @@
       "image": "shr-015.webp",
       "sourceHash": "73277d71c88762c15cc125abe5abecc7e14341972c918b1ddd0edfb4f5706f5b",
       "thumbnail": "thumbnails/shr-015-73277d71c887.webp",
-      "outputHash": "76b947576b08d5831239d787ba9afff76fce951c8147cb3d42fa4afddc64b1c6",
+      "outputHash": "af96209fb35a61287c02c6d8e65b654ff2ae7ccf211916f9448ce6560bb4ea32",
       "width": 160,
       "height": 144
     },
@@ -1843,7 +1883,7 @@
       "image": "shr-032.webp",
       "sourceHash": "1724c2746471b60ae3dad9de8c41ee50ee3f109d218f213c55f4e2fa6a4e020b",
       "thumbnail": "thumbnails/shr-032-1724c2746471.webp",
-      "outputHash": "5ae2236b1dda6f9a12789e74fabef8a50f357206c5a1f443bf040a101746fb12",
+      "outputHash": "8db27948103365b614d14d84bb9beaa3d094789d233f4c682f2456b541cf87d2",
       "width": 160,
       "height": 120
     },
@@ -1939,7 +1979,7 @@
       "image": "shr-046.webp",
       "sourceHash": "a738e8195b545b8bfc4a28f5de936314643ca16c99b24a8dd126c49d0d8e1add",
       "thumbnail": "thumbnails/shr-046-a738e8195b54.webp",
-      "outputHash": "d4bc48d3e8ba7877051defedeb3f91449f1de5ee3cc211eb033480d313512ef1",
+      "outputHash": "a82f6d587e2288b757217c01b3f28bcb3ca9b2c063d4e2ba17bb0d0cba02fa05",
       "width": 160,
       "height": 125
     },
