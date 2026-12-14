@@ -48,6 +48,14 @@ let revision = 0;
 let renderedKey = '';
 const searchRender = createFrameScheduler(render, callback => requestAnimationFrame(callback), handle => cancelAnimationFrame(handle));
 const recordList = createRecordList(listEl, createRow, updateRowText);
+const galleryPhotos = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+  for (const { target: image, isIntersecting } of entries) {
+    if (!isIntersecting || !image.isConnected || !image.dataset.gallerySrc) continue;
+    galleryPhotos.unobserve(image);
+    image.src = image.dataset.gallerySrc;
+    delete image.dataset.gallerySrc;
+  }
+}, { rootMargin: '160px 0px' }) : null;
 
 function setView(view) {
   listEl.dataset.view = view;
@@ -63,7 +71,10 @@ setView(savedView === 'photos' ? 'photos' : 'list');
 for (const button of viewButtons) {
   button.addEventListener('click', () => {
     const view = button.dataset.view;
+    if (listEl.dataset.view === view) return;
     setView(view);
+    recordList.reset();
+    render();
     try { storage?.setItem(viewKey, view); } catch { /* The current view still works. */ }
   });
 }
@@ -77,10 +88,12 @@ function imageSrc(image) {
 function photoMarkup(plant, large = false) {
   const original = imageSrc(plant.image);
   const name = plant.image?.replace(/^assets\/images\//, '');
-  const thumbnail = !large && Object.hasOwn(THUMBNAILS, name) ? THUMBNAILS[name] : '';
+  const useThumbnail = !large && listEl.dataset.view === 'list';
+  const thumbnail = useThumbnail && Object.hasOwn(THUMBNAILS, name) ? THUMBNAILS[name] : '';
   const source = thumbnail ? imageSrc(thumbnail) : original;
+  const sourceAttribute = !large && !useThumbnail && galleryPhotos ? 'data-gallery-src' : 'src';
   return `<div class="image-frame ${large ? 'hero-frame' : 'thumb-frame'}" data-state="${source ? 'loading' : 'missing'}" ${large ? 'role="group" aria-label="Reference photo"' : 'aria-hidden="true"'}>
-    ${source ? `<img class="${large ? 'hero' : 'thumb'}" src="${escapeHtml(source)}" alt="${large ? escapeHtml(plant.name) : ''}" decoding="async" ${large ? '' : 'loading="lazy"'}${thumbnail ? ` data-original="${escapeHtml(original)}"` : ''}>` : ''}
+    ${source ? `<img class="${large ? 'hero' : 'thumb'}" ${sourceAttribute}="${escapeHtml(source)}" alt="${large ? escapeHtml(plant.name) : ''}" decoding="async" ${large ? '' : 'loading="lazy"'}${thumbnail ? ` data-original="${escapeHtml(original)}"` : ''}>` : ''}
     <span class="photo-status">${source ? (large ? 'Loading photo...' : 'Loading') : (large ? 'No photo available' : 'No photo')}</span>
   </div>`;
 }
@@ -102,7 +115,7 @@ function settlePhoto(image, failed) {
 }
 
 function settleCachedPhotos(root) {
-  root.querySelectorAll('.image-frame img').forEach(image => {
+  root.querySelectorAll('.image-frame img[src]').forEach(image => {
     if (image.complete) settlePhoto(image, image.naturalWidth === 0);
   });
 }
@@ -152,9 +165,10 @@ function updateCategories() {
 function render() {
   searchRender.cancel();
   const query = searchEl.value.trim().toLowerCase();
-  const key = JSON.stringify([revision, catalogueState, scope, categoryEl.value, query]);
+  const key = JSON.stringify([revision, catalogueState, scope, categoryEl.value, query, listEl.dataset.view]);
   if (key === renderedKey) return;
   renderedKey = key;
+  galleryPhotos?.disconnect();
   listEl.setAttribute('aria-busy', String(catalogueState === 'loading'));
   resetEl.hidden = true;
   columnsEl.hidden = true;
@@ -181,6 +195,9 @@ function render() {
   }
   columnsEl.hidden = false;
   recordList.render(rows, query);
+  if (galleryPhotos && listEl.dataset.view === 'photos') {
+    listEl.querySelectorAll('img[data-gallery-src]').forEach(image => galleryPhotos.observe(image));
+  }
   settleCachedPhotos(listEl);
 }
 
