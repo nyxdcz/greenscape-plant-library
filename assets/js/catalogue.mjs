@@ -21,6 +21,9 @@ const addEl = document.getElementById('add');
 const noticeEl = document.getElementById('storage-notice');
 const resetEl = document.getElementById('reset-filters');
 const columnsEl = document.getElementById('catalogue-columns');
+const viewEl = document.getElementById('catalogue-view');
+const viewButtons = [...viewEl.querySelectorAll('[data-view]')];
+const viewKey = 'greenscape.catalogue.view';
 const scopeButtons = [...document.querySelectorAll('[data-scope]')];
 const photoEl = document.getElementById('photo-viewer');
 let scope = 'all';
@@ -45,6 +48,25 @@ let revision = 0;
 let renderedKey = '';
 const searchRender = createFrameScheduler(render, callback => requestAnimationFrame(callback), handle => cancelAnimationFrame(handle));
 const recordList = createRecordList(listEl, createRow, updateRowText);
+
+function setView(view) {
+  listEl.dataset.view = view;
+  columnsEl.classList.toggle('photos-view', view === 'photos');
+  for (const button of viewButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.view === view));
+  }
+}
+
+let savedView;
+try { savedView = storage?.getItem(viewKey); } catch { /* Use the list when storage is unavailable. */ }
+setView(savedView === 'photos' ? 'photos' : 'list');
+for (const button of viewButtons) {
+  button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    setView(view);
+    try { storage?.setItem(viewKey, view); } catch { /* The current view still works. */ }
+  });
+}
 
 function imageSrc(image) {
   if (!image) return '';
@@ -136,6 +158,7 @@ function render() {
   listEl.setAttribute('aria-busy', String(catalogueState === 'loading'));
   resetEl.hidden = true;
   columnsEl.hidden = true;
+  viewEl.hidden = catalogueState !== 'ready';
   for (const control of [searchEl, categoryEl, addEl, ...scopeButtons]) control.disabled = catalogueState !== 'ready';
   scopeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scope === scope)));
   document.getElementById('search-label').textContent = scope === 'materials' ? 'Search materials' : scope === 'plants' ? 'Search plants' : 'Search catalogue';
