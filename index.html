@@ -27,7 +27,7 @@
   <title>Greenscape Plant Library</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/catalogue.css?v=catalogue-submissions1&amp;backdrop=blur1">
+  <link rel="stylesheet" href="assets/css/catalogue.css?v=catalogue-submissions1&amp;view=1">
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
@@ -37,12 +37,7 @@
     </div>
   </header>
   <main class="wrap">
-    <div class="page-heading">
-      <div>
-        <h1>Plant library</h1>
-        <p class="intro">Plants and materials for your landscape plans.</p>
-      </div>
-    </div>
+    <div class="page-heading"><h1>Plant library</h1></div>
     <section class="library-controls" aria-label="Catalogue controls">
       <div class="record-types" role="group" aria-label="Record type">
         <button type="button" data-scope="all" aria-pressed="true" aria-controls="list" disabled>All <span data-scope-count></span></button>
@@ -70,19 +65,24 @@
     <div id="storage-notice" class="notice" role="status" hidden></div>
     <section id="catalogue" class="catalogue" aria-label="Plant catalogue" tabindex="-1">
       <div class="result-bar">
-        <p id="count" class="count" aria-live="polite" aria-atomic="true">Loading catalogue</p>
-        <button id="reset-filters" class="text-button" type="button" hidden>Reset filters</button>
+        <div class="result-summary">
+          <p id="count" class="count" aria-live="polite" aria-atomic="true">Loading catalogue</p>
+          <button id="reset-filters" class="text-button" type="button" hidden>Reset filters</button>
+        </div>
+        <div id="catalogue-view" class="catalogue-view" role="group" aria-label="Catalogue view" hidden>
+          <button type="button" data-view="list" aria-pressed="true" aria-controls="list">List</button>
+          <button type="button" data-view="photos" aria-pressed="false" aria-controls="list">Photos</button>
+        </div>
       </div>
       <div id="catalogue-columns" class="catalogue-columns" aria-hidden="true" hidden><span></span><span id="record-column">Plant / material</span><span>Category / sizes</span><span>Code</span><span></span></div>
       <div id="list" aria-busy="true">
         <div class="empty" role="status"><p>Loading the plant catalogue...</p><p class="hint">Plant records will appear here when they are ready.</p></div>
       </div>
     </section>
-    <p class="catalogue-note">Open a record to check its photo, copy its details, or view recorded sizes.</p>
     <noscript><p class="notice">Turn on JavaScript to search, view, and edit the plant catalogue.</p></noscript>
   </main>
   <dialog id="sheet" class="sheet" aria-labelledby="plant-title"></dialog>
   <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="photo-title"></dialog>
-  <script id="catalogue-app" type="module" src="assets/js/catalogue.mjs?v=catalogue-submissions1" data-catalogue-src="assets/js/data.js?v=csv-3738e82dd756-catalogue-sync1" defer></script>
+  <script id="catalogue-app" type="module" src="assets/js/catalogue.mjs?v=catalogue-submissions1&amp;view=1" data-catalogue-src="assets/js/data.js?v=csv-3738e82dd756-catalogue-sync1" defer></script>
 </body>
 </html>
