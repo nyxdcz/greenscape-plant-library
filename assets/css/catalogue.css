@@ -26,10 +26,8 @@ html[data-input-modality="pointer"] :focus-visible { outline: none; }
 .brand-header { background: var(--forest); color: var(--card); }
 .brand-row { display: flex; align-items: center; justify-content: center; min-height: 4.25rem; }
 .brand-logo { display: block; width: 11.5rem; height: auto; }
-.page-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 2rem 0 1rem; }
-.page-heading > div { max-width: 43rem; }
+.page-heading { padding: 1.75rem 0 0.75rem; }
 h1 { margin: 0; font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; }
-.intro { margin: 0.75rem 0 0; color: var(--muted); font-size: 1rem; }
 .primary, .copy, .ghost { min-height: 2.75rem; padding: 0.65rem 1rem; border: 0; border-radius: 0.5rem; font-weight: 500; }
 .primary { background: var(--forest); color: var(--card); }
 .primary:hover { background: #073725; }
@@ -64,8 +62,13 @@ mark { background: #e1d6ad; color: var(--ink); padding: 0 0.05em; border-radius:
   .category-select select { appearance: auto; -webkit-appearance: auto; }
   .category-select svg { display: none; }
 }
-.catalogue { scroll-margin-top: 10rem; }
-.result-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 4rem; }
+.catalogue { scroll-margin-top: 11rem; padding-bottom: 2rem; }
+.result-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding: 0.5rem 0; }
+.result-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.75rem; min-height: 2.75rem; }
+.catalogue-view { display: flex; gap: 0.125rem; padding: 0.125rem; border: 1px solid var(--control-line); border-radius: 0.5rem; background: var(--card); }
+.catalogue-view button { min-width: 2.75rem; min-height: 2.75rem; border: 0; border-radius: 0.35rem; padding: 0.5rem 0.7rem; background: transparent; color: var(--ink); font-size: 0.875rem; font-weight: 500; }
+.catalogue-view button:hover { background: var(--chip); }
+.catalogue-view button[aria-pressed="true"] { background: var(--forest); color: var(--card); }
 .count { margin: 0; color: var(--muted); font-size: 0.875rem; }
 .text-button { min-height: 2.75rem; padding: 0.5rem 0.25rem; border: 0; background: transparent; color: var(--forest); font-size: 0.875rem; font-weight: 500; }
 .text-button:hover { text-decoration: underline; }
@@ -84,7 +87,6 @@ li + li { border-top: 1px solid var(--line); }
 .size-count { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 0.15rem; }
 .row-code { grid-area: code; align-self: start; padding-top: 0.1rem; color: var(--forest); font-size: 0.8125rem; font-weight: 500; overflow-wrap: anywhere; max-width: 4rem; }
 .row-action { display: none; }
-.catalogue-note { margin: 1.25rem 0 2rem; color: var(--muted); font-size: 0.8125rem; }
 .empty { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 3rem 1.25rem; text-align: center; }
 .empty h2 { margin: 0; font-size: 1.25rem; font-weight: 500; }
 .empty .primary { margin-top: 1.5rem; }
@@ -168,19 +170,17 @@ li + li { border-top: 1px solid var(--line); }
 @media (max-width: 639px) {
   .brand-row { min-height: 3.5rem; }
   .brand-logo { width: 10.5rem; }
-  .page-heading { display: block; padding: 1.1rem 0 0.5rem; }
+  .page-heading { padding: 1.1rem 0 0.5rem; }
   .page-heading h1 { font-size: 1.9rem; letter-spacing: -0.035em; }
-  .page-heading .intro { display: none; }
   .add { padding-right: 0.75rem; padding-left: 0.75rem; font-size: 0.875rem; }
   .library-controls { gap: 0.65rem; padding-top: 0.65rem; padding-bottom: 0.85rem; }
   .library-controls .control-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .result-bar { min-height: 3.25rem; }
 }
 @media (min-width: 640px) {
   .wrap { padding-right: 2rem; padding-left: 2rem; }
   .brand-logo { width: 14rem; }
-  .page-heading { padding-top: 2.75rem; padding-bottom: 1.5rem; }
-  .library-controls { grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.85fr); align-items: end; gap: 1rem; padding-bottom: 1.5rem; }
+  .page-heading { padding-top: 2rem; }
+  .library-controls { grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.85fr); align-items: end; gap: 0.75rem 1rem; }
   .library-controls.single-category { grid-template-columns: minmax(0, 1fr) auto; }
   .record-types { display: flex; }
   .record-types button { min-width: 6rem; padding-right: 1rem; padding-left: 1rem; }
@@ -223,4 +223,42 @@ li + li { border-top: 1px solid var(--line); }
   .panel h2 { font-size: 1.5rem; }
   .dialog-category { display: none; }
   .panel-footer { padding-top: 0.5rem; padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+}
+
+.catalogue-columns.photos-view { display: none; }
+#list[data-view="photos"] ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+#list[data-view="photos"] li { min-width: 0; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--card); }
+#list[data-view="photos"] .row {
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas: "photo" "identity" "category" "code";
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0 0 0.7rem;
+  border-radius: inherit;
+}
+#list[data-view="photos"] .thumb-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  border-radius: 0.55rem 0.55rem 0 0;
+  border-bottom: 1px solid var(--line);
+}
+#list[data-view="photos"] .thumb { min-width: 0; min-height: 0; }
+#list[data-view="photos"] .row-identity,
+#list[data-view="photos"] .row-category,
+#list[data-view="photos"] .row-code { align-self: start; margin: 0 0.7rem; }
+#list[data-view="photos"] .row-code { max-width: none; }
+#list[data-view="photos"] .row-action { display: none; }
+@media (min-width: 640px) {
+  #list[data-view="photos"] ul { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
 }
